@@ -2,6 +2,19 @@
 // Keep entries spoiler-free: no boss, region, quest or item names a new player wouldn't know yet.
 const CHANGELOG = [
   {
+    date: "2026-12-31",
+    title: "Game update 1.1",
+    items: [
+      "Updated for game version 1.1, including everything 1.0.2 added.",
+      "Added the new skill, the new region, six new quests and two new activities. The quests and the skill import from your save.",
+      "Added the new vestige recipes, crafting recipes, building pieces, lore scraps, plants and fish. All of them import from your save.",
+      "The map now counts 34 regions, and the save import reads the two new ones.",
+      "Added older journal entries that were missing: raw fish, some raid materials, and a few plants, fish and ore deposits. Your totals go up, and importing your save again ticks the ones you have.",
+      "Recipes and building pieces from the new paid pack aren't counted.",
+      "One older quest now imports from your save too.",
+    ],
+  },
+  {
     date: "2026-10-14",
     title: "Small fix",
     items: [

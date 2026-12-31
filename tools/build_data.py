@@ -2,7 +2,7 @@
 """Rebuild the generated data files in data/ from an RSDWArchive checkout.
 
 Usage:
-    python3 tools/build_data.py --archive path/to/RSDWArchive [--version 1.0.0.5]
+    python3 tools/build_data.py --archive path/to/RSDWArchive [--version 1.1.0.1]
 
 Regenerates:
     data/lore.js      lore scraps (game journal entries joined with the wiki lore table)
@@ -32,12 +32,15 @@ class Archive:
         if not os.path.isdir(self.json):
             sys.exit(f"Not found: {self.json}")
         self.st = {}
+        by_asset = {}
         for f in glob.glob(os.path.join(self.json, "**", "ST_*.json"), recursive=True):
             for o in self.load(f):
                 if o.get("Type") == "StringTable":
                     # Text references use the asset name; the namespace inside can differ, so index both.
+                    # Asset names win: two tables can share a namespace.
                     self.st[o["StringTable"]["TableNamespace"]] = o["StringTable"]["KeysToEntries"]
-                    self.st[os.path.basename(f)[:-5]] = o["StringTable"]["KeysToEntries"]
+                    by_asset[os.path.basename(f)[:-5]] = o["StringTable"]["KeysToEntries"]
+        self.st.update(by_asset)
 
     @staticmethod
     def load(f):
@@ -76,7 +79,7 @@ def write_js(name, header, consts):
 
 
 # ---------------------------------------------------------------- lore
-LORE_REGIONS = ["Brynmoor & Ghornfell", "Fellhollow", "Dowdun Reach", "Umbral Sands", "Scorned Wilderness"]
+LORE_REGIONS = ["Brynmoor & Ghornfell", "Disgleiried", "Fellhollow", "Dowdun Reach", "Umbral Sands", "Scorned Wilderness"]
 # Same game title used twice, or spelled differently from the wiki: pin them to a wiki row.
 LORE_PIN = {
     "JOURNAL_Know_CathanJournal_Castle": "Cathan's Journal (Bramblemead Valley)",
@@ -88,9 +91,11 @@ LORE_PIN = {
 LORE_EXTRA = {
     "JOURNAL_Know_The_Dragonkin_5": ("Fellhollow", "Lacrussa's Writings", ""),
     "JOURNAL_XMarksTheSpot_Intro": ("Fellhollow", "Travellers", "Starts X Marks the Spot"),
+    "JOURNAL_LU_DrearyThankYou_01": ("Disgleiried", "Illuminating Illumina", ""),
 }
-# Quest texts (statue sagas, songs) and the unobtainable Scarecrow trail never reach the journal.
-LORE_SKIP = re.compile(r"CampA_Task1|CampC_Tas3|Scarecrow_")
+# Quest texts (statue sagas, songs), the unobtainable Scarecrow trail and the Songstones entry (nothing in the
+# game files unlocks it) never reach the journal.
+LORE_SKIP = re.compile(r"CampA_Task1|CampC_Tas3|Scarecrow_|LU_Songstone")
 
 
 def build_lore(a):
@@ -169,22 +174,28 @@ def build_journal(a):
                 item_names[os.path.basename(f)[:-5]] = a.text(p["Name"])
     rows = []
     for f, o in a.journal_entries("JournalEntryWorldData"):
-        m = re.search(r"Entries/(?:World/)?(Flora|Factions|Fauna|Materials)/(\w*)", f)
-        if not m:
-            continue
+        # Some entries sit outside their category's folder, so fall back to the category in the name.
+        m = re.search(r"Entries/(?:World/)?(Flora|Factions|Fauna|Materials)/", f) or \
+            re.match(r"JOURNAL_World_(Flora|Factions|Fauna|Materials)_", o["Name"])
+        if m:
+            cat = m.group(1)
+        elif o["Name"].endswith("_Deposit"):
+            cat = "Materials"
+        else:
+            sys.exit("Journal world entry without a category: " + o["Name"])
         p = o["Properties"]
         u = p.get("UnlockCondition") or {}
         target = None
         for v in u.values():
             if isinstance(v, dict) and "AssetPathName" in v:
                 target = v["AssetPathName"].split(".")[-1]
-        rows.append(dict(cat=m.group(1), seeds="/Seeds/" in f, fish="/Fishing/" in f, name=o["Name"],
+        rows.append(dict(cat=cat, seeds="/Seeds/" in f or "_Flora_Seeds_" in o["Name"], fish="/Fishing/" in f or "/Recipes/" in f, name=o["Name"],
                          t=a.text(p.get("DisplayName")) or o["Name"], ut=(u.get("UnlockType") or "").split("::")[-1],
                          target=target, pid=p["PersistenceID"]))
     rows.sort(key=lambda r: r["t"].lower())
 
     def jid(r):
-        return "j-" + slug(r["name"].replace("JOURNAL_World_", ""))
+        return "j-" + slug(re.sub(r"^JOURNAL_(World|Recipe)_", "", r["name"]))
 
     plants = collections.OrderedDict([("Plants", []), ("Seeds", []), ("Materials", [])])
     factions = collections.OrderedDict((g, []) for g in FACTION_ORDER)
@@ -225,22 +236,34 @@ STATIONS = {"ArmourBench": "Armour Bench", "ToolsMeleeBench": "Blacksmith's Benc
             "FermentationBarrel": "Fermentation Barrel", "Kiln": "Kiln", "Grinder": "Grindstone", "Tannery": "Tannery",
             "Spinning Wheel": "Spinning Wheel", "RuneAltar": "Rune Altar", "Loom": "Loom", "Furnace": "Furnace",
             "AdvancedSmelter": "Blast Furnace", "PotteryWheel": "Pottery Wheel", "Sawmill": "Sawmill",
-            "Stonecutter": "Stonecutter", "AdvancedTannery": "Advanced Tannery", "Grill": "Grill"}
+            "Stonecutter": "Stonecutter", "AdvancedTannery": "Advanced Tannery", "Grill": "Grill",
+            "AdvancedSpinningWheel": "Advanced Spinning Wheel", "Sanctifier": "Sanctifier"}
+
+
+# Items from the second paid pack only exist for its owners, so their recipes are left out.
+PAID_PACK = "ED_DeluxeEdition2"
 
 
 def build_crafting(a):
+    paid = set()
+    for f in a.files("**/ITEM_*.json"):
+        with open(f, encoding="utf-8") as fh:
+            if f"'{PAID_PACK}'" in fh.read():
+                paid.add(os.path.basename(f)[:-5])
     cats = collections.OrderedDict((k, []) for k in CRAFT_ORDER)
     for f, o in a.journal_entries("JournalEntryRecipeData"):
-        if not o["Name"].startswith("JOURNAL_Recipes_"):
-            continue
         p = o["Properties"]
-        prefix = o["Name"].split("_")[2]
+        if ((p.get("ItemData") or {}).get("AssetPathName") or "").split(".")[-1] in paid:
+            continue
+        # Most entries are named JOURNAL_Recipes_*, some JOURNAL_Recipe_*.
+        base = re.sub(r"^JOURNAL_Recipes?_", "", o["Name"])
+        prefix = base.split("_")[0]
         if prefix not in CRAFT_CATEGORY:
             sys.exit("New crafting journal category, add it to CRAFT_CATEGORY: " + o["Name"])
         row = (p.get("StationTableRowHandle") or {}).get("RowName")
         if row and row not in STATIONS:
             sys.exit("New crafting station, add it to STATIONS: " + row)
-        cats[CRAFT_CATEGORY[prefix]].append(["c-" + slug(o["Name"].replace("JOURNAL_Recipes_", "")),
+        cats[CRAFT_CATEGORY[prefix]].append(["c-" + slug(base),
                                             a.text(p.get("DisplayName")) or o["Name"], STATIONS.get(row, "") if row else "", p["PersistenceID"]])
     out = []
     for cat, v in cats.items():
@@ -256,8 +279,8 @@ def build_crafting(a):
 
 # ---------------------------------------------------------------- building pieces
 CATALOGUE = "Content/Gameplay/BaseBuilding_New/BuildingPieces/DA_BuildPieceCatalogue_Default.json"
-# Deluxe Edition pieces only exist for owners of that edition, so they are left out.
-BUILD_SKIP = re.compile(r"DeluxeEdition")
+# Deluxe Edition and paid pack pieces only exist for their owners, so they are left out.
+BUILD_SKIP = "ED_DeluxeEdition"
 
 
 def asset_file(a, path):
@@ -284,14 +307,16 @@ def build_buildings(a):
             for ref in col["Collection"]:
                 path = ref["AssetPathName"]
                 name = path.split(".")[-1]
-                if BUILD_SKIP.search(name) or name in seen:
+                if name in seen:
                     continue
                 objs = a.load(asset_file(a, path))
                 if not objs:
                     sys.exit("Building piece file not checked out: " + path)
                 p = objs[0]["Properties"]
+                if BUILD_SKIP in ((p.get("EntitlementRequiredToUse") or {}).get("ObjectName") or ""):
+                    continue
                 n = (a.text(p.get("DisplayName")) or name).strip()
-                if n.isupper():
+                if n.isupper() or re.search(r"\b[A-Z]{4,}\b", n):
                     n = n.capitalize()
                 seen.add(name)
                 rows.append(["p-" + slug(re.sub(r"^(BUILDPIECE_|DA_)", "", name)), n, "", p["PersistenceID"]])
@@ -410,7 +435,7 @@ def build_maps(a, location_data, scan_urns):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--archive", required=True, help="path to an RSDWArchive checkout")
-    ap.add_argument("--version", default="1.0.0.5", help="game version folder inside the archive")
+    ap.add_argument("--version", default="1.1.0.1", help="game version folder inside the archive")
     ap.add_argument("--only", nargs="*", choices=["lore", "journal", "crafting", "buildings", "agility", "maps"])
     ap.add_argument("--scan-urns", action="store_true", help="re-read urn positions from the world map cells (needs them checked out)")
     args = ap.parse_args()

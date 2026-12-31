@@ -91,8 +91,119 @@ const RECIPES = [
     "id": "r-abyssal-remains",
     "n": "Abyssal Remains",
     "unl": "Abysmal Whip"
+   },
+   {
+    "id": "r-a-whispering-swatch",
+    "n": "A Whispering Swatch",
+    "unl": "Light Dancer Robes"
+   },
+   {
+    "id": "r-a-cuff-with-wanderlust",
+    "n": "A Cuff with Wanderlust",
+    "unl": "Roving Scout Body"
+   },
+   {
+    "id": "r-stubbornly-stained-leather",
+    "n": "Stubbornly Stained Leather",
+    "unl": "Stoic Sentry Platebody"
+   },
+   {
+    "id": "r-fabric-turning-in-the-air",
+    "n": "Fabric Turning in the Air",
+    "unl": "Light Dancer Hood"
+   },
+   {
+    "id": "r-the-forever-rolling-button",
+    "n": "The Forever Rolling Button",
+    "unl": "Roving Scout Cowl"
+   },
+   {
+    "id": "r-robust-stitches-and-hems",
+    "n": "Robust Stitches and Hems",
+    "unl": "Stoic Sentry Helmet"
+   },
+   {
+    "id": "r-cloth-dancing-between-your-fingers",
+    "n": "Cloth Dancing Between Your Fingers",
+    "unl": "Light Dancer Legs"
+   },
+   {
+    "id": "r-an-unseemly-seam",
+    "n": "An Unseemly Seam",
+    "unl": "Roving Scout Chaps"
+   },
+   {
+    "id": "r-a-patch-with-serens-likeness",
+    "n": "A Patch with Seren's Likeness",
+    "unl": "Stoic Sentry Platelegs"
+   },
+   {
+    "id": "r-shimmering-sawdust",
+    "n": "Shimmering Sawdust",
+    "unl": "Disgleiried Crossbow (plus limbs)"
+   },
+   {
+    "id": "r-notches-from-a-killers-hilt",
+    "n": "Notches from a Killer's Hilt",
+    "unl": "Disgleiried Dagger"
+   },
+   {
+    "id": "r-barest-whisper-of-a-pommel",
+    "n": "Barest Whisper of a Pommel",
+    "unl": "Disgleiried Greataxe"
+   },
+   {
+    "id": "r-a-sense-of-weight",
+    "n": "A Sense of Weight",
+    "unl": "Disgleiried Greatsword"
+   },
+   {
+    "id": "r-not-quite-a-warhammer",
+    "n": "Not Quite a Warhammer",
+    "unl": "Disgleiried Warhammer"
+   },
+   {
+    "id": "r-a-scrap-conveying-elegance",
+    "n": "A Scrap Conveying Elegance",
+    "unl": "Disgleiried Longbow"
+   },
+   {
+    "id": "r-a-dappling-of-garou-blood",
+    "n": "A Dappling of Garou Blood",
+    "unl": "Disgleiried Mace"
+   },
+   {
+    "id": "r-a-flash-of-brilliance",
+    "n": "A Flash of Brilliance",
+    "unl": "Disgleiried Scimitar"
+   },
+   {
+    "id": "r-a-mirrored-shieldback",
+    "n": "A Mirrored Shieldback",
+    "unl": "Disgleiried Shield"
+   },
+   {
+    "id": "r-the-sight-of-a-hawk",
+    "n": "The Sight of a Hawk",
+    "unl": "Disgleiried Shortbow"
+   },
+   {
+    "id": "r-a-forestworn-staff-grip",
+    "n": "A Forestworn Staff Grip",
+    "unl": "Disgleiried Staff"
+   },
+   {
+    "id": "r-tumbledown-sword-hilt",
+    "n": "Tumbledown Sword Hilt",
+    "unl": "Disgleiried Sword"
+   },
+   {
+    "id": "r-an-unwanted-splinter",
+    "n": "An Unwanted Splinter",
+    "unl": "Disgleiried Wand"
    }
-  ]
+  ],
+  "intro": "The elven ones are bought with Harmonised Crystal from Saer in Disgleiried."
  },
  {
   "key": "pl5",
@@ -519,6 +630,16 @@ const RECIPES = [
     "id": "r-inspiring-insignia",
     "n": "Inspiring Insignia",
     "unl": "Skills Necklace"
+   },
+   {
+    "id": "r-brine-soaked-bauble",
+    "n": "Brine-Soaked Bauble",
+    "unl": "Pescaling Amulet"
+   },
+   {
+    "id": "r-brine-soaked-band",
+    "n": "Brine-Soaked Band",
+    "unl": "Pescaling Ring"
    }
   ]
  },
@@ -705,6 +826,26 @@ const RECIPES = [
     "id": "r-extinguished-red-remnants",
     "n": "Extinguished Red Remnants",
     "unl": "Red Torch"
+   },
+   {
+    "id": "r-scrap-mired-in-subterfuge",
+    "n": "Scrap Mired in Subterfuge",
+    "unl": "KGP Hat"
+   },
+   {
+    "id": "r-coral-nubbin",
+    "n": "Coral Nubbin",
+    "unl": "Penguin Helmet"
+   },
+   {
+    "id": "r-tuxedo-patch",
+    "n": "Tuxedo Patch",
+    "unl": "Penguin Body and Legs"
+   },
+   {
+    "id": "r-prestigious-prototype",
+    "n": "Prestigious Prototype",
+    "unl": "Penguin Cape"
    }
   ]
  }

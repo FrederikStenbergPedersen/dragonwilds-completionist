@@ -2,6 +2,16 @@
 
 What's changed on the site, newest first. The same list is under **What's new** on the page.
 
+## 31 December 2026 · Game update 1.1
+
+- Updated for game version 1.1, including everything 1.0.2 added.
+- Added the new skill, the new region, six new quests and two new activities. The quests and the skill import from your save.
+- Added the new vestige recipes, crafting recipes, building pieces, lore scraps, plants and fish. All of them import from your save.
+- The map now counts 34 regions, and the save import reads the two new ones.
+- Added older journal entries that were missing: raw fish, some raid materials, and a few plants, fish and ore deposits. Your totals go up, and importing your save again ticks the ones you have.
+- Recipes and building pieces from the new paid pack aren't counted.
+- One older quest now imports from your save too.
+
 ## 14 October 2026 · Small fix
 
 - Hide found no longer empties the item tabs when No spoilers is on. Those tabs already list only what you've found, so the filter steps aside there.
