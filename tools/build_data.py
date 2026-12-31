@@ -93,9 +93,8 @@ LORE_EXTRA = {
     "JOURNAL_XMarksTheSpot_Intro": ("Fellhollow", "Travellers", "Starts X Marks the Spot"),
     "JOURNAL_LU_DrearyThankYou_01": ("Disgleiried", "Illuminating Illumina", ""),
 }
-# Quest texts (statue sagas, songs), the unobtainable Scarecrow trail and the Songstones entry (nothing in the
-# game files unlocks it) never reach the journal.
-LORE_SKIP = re.compile(r"CampA_Task1|CampC_Tas3|Scarecrow_|LU_Songstone")
+# Quest texts (statue sagas, songs) and the Songstones entry (nothing in the game files unlocks it) never reach the journal.
+LORE_SKIP = re.compile(r"CampA_Task1|CampC_Tas3|LU_Songstone")
 
 
 def build_lore(a):

@@ -15,8 +15,8 @@ FIXTURE = os.path.join(ROOT, "tests", "fixtures", "sample-character.json")
 
 # What the sample save should produce in each section's progress row.
 EXPECT_TABS = {
-    "Quests": "3/53", "Recipes": "2/153", "Crafting": "5/1001", "Building": "6/1121", "Mounts": "1/19", "Urns": "2/21",
-    "Burrows": "4/19", "Map": "11/34", "Lore": "3/140", "Gathering": "3/95", "Factions": "2/60", "Fauna": "2/79",
+    "Quests": "3/53", "Recipes": "2/153", "Crafting": "5/1001", "Building": "7/1121", "Mounts": "1/19", "Urns": "2/21",
+    "Burrows": "4/19", "Map": "11/34", "Lore": "3/144", "Gathering": "3/95", "Factions": "2/60", "Fauna": "2/79",
     "Agility Courses": "5/18",
 }
 

@@ -443,6 +443,8 @@ function analyzeSave(data) {
   const journal = new Set((gp.Journal && gp.Journal.UnlockedEntries) || []);
   const mounts = new Set((((gp.Character || {}).Mount || {}).MountsUnlockedList || []).map(m => String(m).split(":").pop()));
   const builds = new Set(gp.Progress.BuildingsUnlocked || []);
+  // Some pieces were unlocked under an older id.
+  Object.entries(IMPORT_MAP.b).forEach(([id, pids]) => { if (BY_ID[id] && pids.some(p => builds.has(p))) builds.add(BY_ID[id].pid); });
   const srcSet = { mounts, buildings: builds, journal };
   COLLS.forEach(c => c.list.forEach(l => { if (stateOf(l.id) !== "done" && srcSet[c.src].has(l.pid)) ups.push({ id: l.id, state: "done", kind: c.key }); }));
   const runs = {}; (gp.Progress.AgilityCourseScores || []).forEach(r => { const o = runs[r.CourseID] || (runs[r.CourseID] = { m: 0, t: 0 }); o.m = Math.max(o.m, r.HighestUnlockedMedal || 0); if (r.PersonalBestCompletionTime > 0) o.t = o.t ? Math.min(o.t, r.PersonalBestCompletionTime) : r.PersonalBestCompletionTime; });

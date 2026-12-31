@@ -11,7 +11,7 @@ const CHANGELOG = [
       "The map now counts 34 regions, and the save import reads the two new ones.",
       "Added older journal entries that were missing: raw fish, some raid materials, and a few plants, fish and ore deposits. Your totals go up, and importing your save again ticks the ones you have.",
       "Recipes and building pieces from the new paid pack aren't counted.",
-      "One older quest now imports from your save too.",
+      "One older quest and two older building pieces now import from your save too, and four lore scraps that were thought unobtainable are listed.",
     ],
   },
   {

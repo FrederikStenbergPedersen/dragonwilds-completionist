@@ -18,7 +18,7 @@ A completion tracker for **RuneScape: Dragonwilds**. Everything a completionist 
 | Urns | All 21 Sanguine Urns, on maps of each region |
 | Burrows | All 19 kebbit burrows, on maps of each region |
 | Map | How many of the world map's 34 regions you've uncovered |
-| Lore | All 140 lore scraps, by region and story |
+| Lore | All 144 lore scraps, by region and story |
 | Gathering | All 95 plant, seed and material journal entries |
 | Factions | All 60 enemy journal entries |
 | Fauna | All 79 animal and fish journal entries |
