@@ -28,14 +28,14 @@ git sparse-checkout set --no-cone --stdin < ../dragonwilds-completionist/tools/a
 git checkout
 ```
 
-If the new patch lives in a different version folder (for example `1.0.0.6`), edit the
+If the new patch lives in a different version folder (for example `1.1.0.2`), edit the
 paths in `archive-paths.txt` and pass `--version` below.
 
 ## 2. Rebuild
 
 ```sh
 cd ../dragonwilds-completionist
-python3 tools/build_data.py --archive ../RSDWArchive --version 1.0.0.5
+python3 tools/build_data.py --archive ../RSDWArchive --version 1.1.0.1
 git diff --stat data/
 ```
 

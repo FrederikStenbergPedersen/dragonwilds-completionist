@@ -5,4 +5,5 @@ const SKILLS = [
   ["mining", "Mining", "jqX0Gh6QI0GFFPCDFK_CJQ"], ["woodcutting", "Woodcutting", "4zYUGF5u_0KbMLkWJmmBbQ"], ["fishing", "Fishing", "vwY5IkQJJDwb2PKEfoc8MQ"],
   ["farming", "Farming", "PyUi-0LU_riFY46AnnFiWg"], ["cooking", "Cooking", "Tn7t6DQyX0-Q0cM5K7B90A"], ["artisan", "Artisan", "Wf3i7Ha-B06DH719j1vtBw"],
   ["construction", "Construction", "waK-8EyQFQ2xEjCGYmuTRQ"], ["runecrafting", "Runecrafting", "NOqC-z-2ckqi0El22qMFlw"], ["agility", "Agility", "pJggvotwOkuoc98igUn7xA"],
+  ["prayer", "Prayer", "LqdyWk9P0KljrICeFEDuZQ"],
 ].map(([k, n, pid]) => ({ id: "s-" + k, n, pid }));

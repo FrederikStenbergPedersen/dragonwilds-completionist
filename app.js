@@ -93,7 +93,7 @@ document.addEventListener("click", (e) => {
 const OPENS = { ghornfell: ["dragon-slayer", "started"], fellhollow: ["dragon-slayer", "done"], dowdun: ["withering-heights", "done"], umbral: ["black-knights-fortress", "done"], tertiary: ["icthlarins-little-helper", "started"],
   "icthlarin-done": ["icthlarins-little-helper", "done"], scorned: ["regicide", "started"] };
 // Beyond the Quests: which story gate each activity sits behind (missing = open from the start).
-const EXTRA_OPENS = { "x-marks-the-spot": "fellhollow", "fight-caves-full": "icthlarin-done", "nightmare-crucible": "icthlarin-done", "scorned-raid": "scorned" };
+const EXTRA_OPENS = { "x-marks-the-spot": "fellhollow", "the-rug-pull": "umbral", "fight-caves-full": "icthlarin-done", "nightmare-crucible": "icthlarin-done", "scorned-raid": "scorned" };
 const reached = (id, need) => { const s = stateOf(id); return need === "started" ? s !== "none" : s === "done"; };
 const isOpen = (key) => !OPENS[key] || reached(...OPENS[key]);
 /* Regions (and region-specific groups) the story hasn't opened are left out entirely, names and all,
@@ -206,12 +206,12 @@ const COLLS = [
 COLLS.forEach(c => { c.list = c.data.flatMap(r => r.g.flatMap(g => g.i.map(([id, n, sub, pid, wk]) => ({ id, n, sub, pid, wk, reg: r.r, ser: g.s })))); c.ids = c.list.map(x => x.id); });
 const COLL_OF = {}; COLLS.forEach(c => c.list.forEach(x => { COLL_OF[x.id] = c; }));
 const LORE_LIST = COLLS[0].list, LORE_IDS = COLLS[0].ids, COLL_IDS = COLLS.flatMap(c => c.ids);
-const COURSE_IDS = COURSES.map(c => c.id), BURROWS = 19, BUR_ID = "k-burrows", MAP_ID = "k-map", MAP_REGIONS = 32;
+const COURSE_IDS = COURSES.map(c => c.id), BURROWS = 19, BUR_ID = "k-burrows", MAP_ID = "k-map", MAP_REGIONS = 34;
 const COUNT_MAX = { [BUR_ID]: BURROWS, [MAP_ID]: MAP_REGIONS };
 const BURROW_LIST = BURROW_MAP.flatMap(r => r.b.map((b, i) => ({ ...b, n: `${r.r} burrow ${i + 1}`, reg: r.r })));
 const BURROW_IDS = BURROW_LIST.map(b => b.id);
 const BY_ID = Object.fromEntries([...ALL_Q, ...EXTRA, ...ALL_REC, ...URN_LIST, ...COLLS.flatMap(c => c.list), ...COURSES, ...BURROW_LIST, { id: BUR_ID, n: "Kebbit burrows" }, { id: MAP_ID, n: "Map regions" }].map(q => [q.id, q]));
-const SKILL_IDS = ["attack","ranged","magic","mining","woodcutting","fishing","farming","cooking","artisan","construction","runecrafting","agility"].map(k => "s-" + k);
+const SKILL_IDS = SKILLS.map(s => s.id);
 SKILL_IDS.forEach(id => { BY_ID[id] = { id, n: id }; });
 function buildUrns() {
   const host = document.getElementById("urnMain");
@@ -443,6 +443,8 @@ function analyzeSave(data) {
   const journal = new Set((gp.Journal && gp.Journal.UnlockedEntries) || []);
   const mounts = new Set((((gp.Character || {}).Mount || {}).MountsUnlockedList || []).map(m => String(m).split(":").pop()));
   const builds = new Set(gp.Progress.BuildingsUnlocked || []);
+  // Some pieces were unlocked under an older id.
+  Object.entries(IMPORT_MAP.b).forEach(([id, pids]) => { if (BY_ID[id] && pids.some(p => builds.has(p))) builds.add(BY_ID[id].pid); });
   const srcSet = { mounts, buildings: builds, journal };
   COLLS.forEach(c => c.list.forEach(l => { if (stateOf(l.id) !== "done" && srcSet[c.src].has(l.pid)) ups.push({ id: l.id, state: "done", kind: c.key }); }));
   const runs = {}; (gp.Progress.AgilityCourseScores || []).forEach(r => { const o = runs[r.CourseID] || (runs[r.CourseID] = { m: 0, t: 0 }); o.m = Math.max(o.m, r.HighestUnlockedMedal || 0); if (r.PersonalBestCompletionTime > 0) o.t = o.t ? Math.min(o.t, r.PersonalBestCompletionTime) : r.PersonalBestCompletionTime; });
@@ -451,8 +453,10 @@ function analyzeSave(data) {
     if (nm > (p.medal || 0) || nb !== (p.best || 0)) ups.push({ id: c.id, body: nb ? { medal: nm, best: nb } : { medal: nm }, kind: "a", gold: nm >= 3 && (p.medal || 0) < 3 }); });
   const nbur = Math.min(BURROWS, ((gp.Progress.KebbitBurrowsActivated) || []).length);
   if (nbur > burCount()) ups.push({ id: BUR_ID, body: { count: nbur }, kind: "k", n: nbur - burCount() });
-  let bits = Number((gp.RevealedFog || {}).RevealedRegionsBitmap) >>> 0, nmap = 0;
-  while (bits) { nmap += bits & 1; bits >>>= 1; }
+  // One bit per region. There are more than 32, so this can't use bitwise operators.
+  let bits = Number((gp.RevealedFog || {}).RevealedRegionsBitmap) || 0, nmap = 0;
+  if (bits < 0) bits += 2 ** 32;
+  for (; bits >= 1; bits = Math.floor(bits / 2)) nmap += bits % 2;
   nmap = Math.min(MAP_REGIONS, nmap);
   if (nmap > countOf(MAP_ID)) ups.push({ id: MAP_ID, body: { count: nmap }, kind: "map" });
   const sxp = {}; ((gp.Skills && gp.Skills.Skills) || []).forEach(sk => { sxp[sk.Id] = sk.Xp; });

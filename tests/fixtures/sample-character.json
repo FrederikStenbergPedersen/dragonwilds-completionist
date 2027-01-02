@@ -31,6 +31,7 @@
     "00000000000000000000000000000004"
    ],
    "BuildingsUnlocked": [
+    "aAlox0SeAKiVoW-XbgV0jw",
     "k6IcOKDMvU6npWyppYGNYA",
     "0mhPHgL2LEujcXZpRVsPbw",
     "SJQU2UL5bMtpZYCa588n0g",
@@ -94,7 +95,7 @@
    }
   },
   "RevealedFog": {
-   "RevealedRegionsBitmap": 1023,
+   "RevealedRegionsBitmap": 8589935615,
    "RevealedRegionsDetectionActive": true
   }
  }

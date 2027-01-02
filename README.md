@@ -9,19 +9,19 @@ A completion tracker for **RuneScape: Dragonwilds**. Everything a completionist 
 | Section | What's in it |
 |---|---|
 | Quests | Every primary, secondary and tertiary quest, plus the bigger challenges beyond them |
-| Skills | All 12 skills, with progress to level 94 and 99 by level and by XP |
+| Skills | All 13 skills, with progress to level 94 and 99 by level and by XP |
 | Agility Courses | All 6 courses and 18 medals, with times, requirements and best runs |
 | Recipes | Every vestige and vault recipe, by its crafting-journal name |
-| Crafting | All 869 recipes in the crafting journal |
-| Building | All 776 building pieces in the build menu (Deluxe Edition pieces excluded) |
+| Crafting | All 1001 recipes in the crafting journal |
+| Building | All 1084 building pieces in the build menu (Deluxe Edition and paid pack pieces excluded) |
 | Mounts | All 19 obtainable terrorbirds and magic carpets |
 | Urns | All 21 Sanguine Urns, on maps of each region |
 | Burrows | All 19 kebbit burrows, on maps of each region |
-| Map | How many of the world map's 32 regions you've uncovered |
-| Lore | All 117 lore scraps, by region and story |
-| Gathering | All 87 plant, seed and material journal entries |
+| Map | How many of the world map's 34 regions you've uncovered |
+| Lore | All 144 lore scraps, by region and story |
+| Gathering | All 95 plant, seed and material journal entries |
 | Factions | All 60 enemy journal entries |
-| Fauna | All 69 animal and fish journal entries |
+| Fauna | All 79 animal and fish journal entries |
 
 Three completion tiers sit on top: **Completionist** (every section except skills, each weighted equally), **Completionist+** (every skill at 94) and **Completionist++** (every skill at 99).
 
@@ -75,8 +75,8 @@ After a game patch, see [tools/README.md](tools/README.md) to rebuild the data.
 ## Data sources
 
 - [RuneScape: Dragonwilds Wiki](https://dragonwilds.runescape.wiki/) for quests, recipes, lore and the world map.
-- [RSDWArchive](https://github.com/RSDWArchive/RSDWArchive) game-data exports (patch 1.0.0.5) for names, positions and the internal IDs used by the save import.
-- The installed 1.0.1 game files for what patch 1.0.1 added or removed, until RSDWArchive exports that patch.
+- [RSDWArchive](https://github.com/RSDWArchive/RSDWArchive) game-data exports (patch 1.1.0.1) for names, positions and the internal IDs used by the save import.
+- The [official patch notes](https://store.steampowered.com/news/app/1374490) to cross-check what each patch added.
 
 ## License
 

@@ -15,8 +15,8 @@ FIXTURE = os.path.join(ROOT, "tests", "fixtures", "sample-character.json")
 
 # What the sample save should produce in each section's progress row.
 EXPECT_TABS = {
-    "Quests": "3/47", "Recipes": "2/125", "Crafting": "5/869", "Building": "6/776", "Mounts": "1/19", "Urns": "2/21",
-    "Burrows": "4/19", "Map": "10/32", "Lore": "3/117", "Gathering": "3/87", "Factions": "2/60", "Fauna": "2/69",
+    "Quests": "3/53", "Recipes": "2/153", "Crafting": "5/1001", "Building": "7/1084", "Mounts": "1/19", "Urns": "2/21",
+    "Burrows": "4/19", "Map": "11/34", "Lore": "3/144", "Gathering": "3/95", "Factions": "2/60", "Fauna": "2/79",
     "Agility Courses": "5/18",
 }
 
@@ -109,9 +109,9 @@ async def main():
         check(await pg.evaluate(listed) == 1, "a full-name search finds one")
         await pg.fill("#crSearch", "")
         secs = "[...document.querySelectorAll('#recMain section')].filter(e => getComputedStyle(e).display !== 'none').length"
-        check(await pg.evaluate(secs) == 0 and (await pg.evaluate(undisc, "recipes")).startswith("125 more recipes"), "unfound sections are left out, with one count for the rest")
+        check(await pg.evaluate(secs) == 0 and (await pg.evaluate(undisc, "recipes")).startswith("153 more recipes"), "unfound sections are left out, with one count for the rest")
         await pg.evaluate("progress['r-a-simple-broken-bow'] = { state: 'done' }; paint()")
-        check(await pg.evaluate(secs) == 1 and (await pg.evaluate(undisc, "recipes")).startswith("124 more recipes"), "finding something shows just its section")
+        check(await pg.evaluate(secs) == 1 and (await pg.evaluate(undisc, "recipes")).startswith("152 more recipes"), "finding something shows just its section")
         await pg.evaluate("delete progress['r-a-simple-broken-bow']; paint()")
         fac = "[...document.querySelectorAll('#factionsMain .q')].filter(e => getComputedStyle(e).display !== 'none').length"
         check(await pg.evaluate(fac) == 0 and (await pg.evaluate(undisc, "factions")).startswith("60 more enemies"), "Factions lists only defeated enemies (no boss names up front)")
