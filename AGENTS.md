@@ -39,7 +39,9 @@ python3 tools/build_changelog.py --check
   build them. Crafting recipes from the original Deluxe Edition stay counted, as they always have; later paid packs'
   recipes are left out.
 - **Every crafting recipe keeps its station.** If one ends up under "No station" after a rebuild, the game probably
-  moved where it stores the station: fix the generator.
+  moved where it stores the station: fix the generator. If the game really dropped it (1.1 made the dragon gear
+  drops, for example), set that entry's `st` in `tests/id-baseline.json` to `"No station"` by hand and say why in
+  the pull request.
 - Journal entries the game keeps but players can't get (unused, removed, or never unlocked) are left out, with the
   reason in a comment next to the skip rule. Entries the game moved to its deleted folders are removed from the site.
 - Nothing is added that can only be ticked by hand: every entry needs a save-file id so imports tick it. Kebbit

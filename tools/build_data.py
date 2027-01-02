@@ -278,8 +278,10 @@ def build_crafting(a):
 
 # ---------------------------------------------------------------- building pieces
 CATALOGUE = "Content/Gameplay/BaseBuilding_New/BuildingPieces/DA_BuildPieceCatalogue_Default.json"
-# Deluxe Edition and paid pack pieces only exist for their owners, so they are left out.
+# Deluxe Edition and paid pack pieces only exist for their owners, so they are left out. Check both the
+# entitlement (later paid packs) and the name: the original Deluxe Edition pieces don't carry an entitlement.
 BUILD_SKIP = "ED_DeluxeEdition"
+BUILD_SKIP_NAME = re.compile(r"DeluxeEdition")
 
 
 def asset_file(a, path):
@@ -306,7 +308,7 @@ def build_buildings(a):
             for ref in col["Collection"]:
                 path = ref["AssetPathName"]
                 name = path.split(".")[-1]
-                if name in seen:
+                if name in seen or BUILD_SKIP_NAME.search(name):
                     continue
                 objs = a.load(asset_file(a, path))
                 if not objs:

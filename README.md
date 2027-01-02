@@ -13,7 +13,7 @@ A completion tracker for **RuneScape: Dragonwilds**. Everything a completionist 
 | Agility Courses | All 6 courses and 18 medals, with times, requirements and best runs |
 | Recipes | Every vestige and vault recipe, by its crafting-journal name |
 | Crafting | All 1001 recipes in the crafting journal |
-| Building | All 1121 building pieces in the build menu (Deluxe Edition and paid pack pieces excluded) |
+| Building | All 1084 building pieces in the build menu (Deluxe Edition and paid pack pieces excluded) |
 | Mounts | All 19 obtainable terrorbirds and magic carpets |
 | Urns | All 21 Sanguine Urns, on maps of each region |
 | Burrows | All 19 kebbit burrows, on maps of each region |

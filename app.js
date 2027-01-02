@@ -93,7 +93,7 @@ document.addEventListener("click", (e) => {
 const OPENS = { ghornfell: ["dragon-slayer", "started"], fellhollow: ["dragon-slayer", "done"], dowdun: ["withering-heights", "done"], umbral: ["black-knights-fortress", "done"], tertiary: ["icthlarins-little-helper", "started"],
   "icthlarin-done": ["icthlarins-little-helper", "done"], scorned: ["regicide", "started"] };
 // Beyond the Quests: which story gate each activity sits behind (missing = open from the start).
-const EXTRA_OPENS = { "x-marks-the-spot": "fellhollow", "the-rug-pull": "tertiary", "fight-caves-full": "icthlarin-done", "nightmare-crucible": "icthlarin-done", "scorned-raid": "scorned" };
+const EXTRA_OPENS = { "x-marks-the-spot": "fellhollow", "the-rug-pull": "umbral", "fight-caves-full": "icthlarin-done", "nightmare-crucible": "icthlarin-done", "scorned-raid": "scorned" };
 const reached = (id, need) => { const s = stateOf(id); return need === "started" ? s !== "none" : s === "done"; };
 const isOpen = (key) => !OPENS[key] || reached(...OPENS[key]);
 /* Regions (and region-specific groups) the story hasn't opened are left out entirely, names and all,
